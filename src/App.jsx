@@ -2356,6 +2356,8 @@ ${!isProforma&&paidTxs.length>0?`
   </div>
 </div>`:""}
 
+${bs.stamp?`<div style="display:flex;justify-content:flex-end;margin:18px 8px 4px"><div style="text-align:center"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#555;margin-bottom:4px">Cachet & Signature</div><img src="${bs.stamp}" style="max-height:110px;max-width:200px;object-fit:contain" alt="cachet"/></div></div>`:""}
+
 <div class="footer">
   <div class="footer-legal">
     ${[bs.nif?`NIF: ${bs.nif}`:"",bs.nis?`NIS: ${bs.nis}`:"",bs.rc?`RC: ${bs.rc}`:"",bs.article?`Art: ${bs.article}`:"",bs.nin?`NIN: ${bs.nin}`:"",bs.bp?`BP: ${bs.bp}`:"",bs.rib?`RIB: ${bs.rib}`:"",bs.rip?`RIP: ${bs.rip}`:""].filter(Boolean).join("  ·  ")}
@@ -2512,6 +2514,7 @@ ${invoice.notes?`<div style="margin-bottom:14px;padding:10px 14px;background:#f8
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px">
   <div style="border:1.5px solid #000;border-radius:4px;padding:14px;min-height:80px">
     <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;color:#555">Signature & Cachet</div>
+    ${bs.stamp?`<img src="${bs.stamp}" style="max-height:90px;max-width:100%;object-fit:contain;display:block;margin:0 auto" alt="cachet"/>`:""}
   </div>
   <div style="border:1.5px solid #000;border-radius:4px;padding:14px;min-height:80px">
     <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;color:#555">Bon pour accord</div>
@@ -3630,6 +3633,7 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
   const t=T[lang],rtl=lang==="ar";
   const [name,setName]=useState(companyName);
   const [logo,setLogo]=useState(settings?.logo||"");
+  const [stamp,setStamp]=useState(settings?.stamp||"");
   const [nif,setNif]=useState(settings?.nif||"");
   const [nis,setNis]=useState(settings?.nis||"");
   const [rc,setRc]=useState(settings?.rc||"");
@@ -3648,6 +3652,15 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
   const [customUnites,setCustomUnites]=useState((settings?.customUnites||[]).join(", "));
   const ok=name.trim().length>0;
 
+  const handleStamp=e=>{
+    const file=e.target.files?.[0];
+    if(!file) return;
+    if(file.size>300000){alert("الصورة كبيرة جداً — اختر صورة أقل من 300KB");return;}
+    const reader=new FileReader();
+    reader.onload=ev=>setStamp(ev.target.result);
+    reader.readAsDataURL(file);
+  };
+
   const handleLogo=e=>{
     const file=e.target.files?.[0];
     if(!file) return;
@@ -3659,7 +3672,7 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
 
   const save=()=>{
     if(!ok)return;
-    onSave(name.trim(),{logo,nif:nif.trim(),nis:nis.trim(),rc:rc.trim(),nin:nin.trim(),bp:bp.trim(),activite:activite.trim(),adresse:adresse.trim(),article:article.trim(),rib:rib.trim(),rip:rip.trim(),invTemplate,tvaEnabled,tvaRate,timbreEnabled,invPrefix:invPrefix.trim()||"FAC",invCounter:settings?.invCounter||1,blCounter:settings?.blCounter||1,bcCounter:settings?.bcCounter||1,customUnites:customUnites.split(",").map(u=>u.trim()).filter(Boolean)});
+    onSave(name.trim(),{logo,stamp,nif:nif.trim(),nis:nis.trim(),rc:rc.trim(),nin:nin.trim(),bp:bp.trim(),activite:activite.trim(),adresse:adresse.trim(),article:article.trim(),rib:rib.trim(),rip:rip.trim(),invTemplate,tvaEnabled,tvaRate,timbreEnabled,invPrefix:invPrefix.trim()||"FAC",invCounter:settings?.invCounter||1,blCounter:settings?.blCounter||1,bcCounter:settings?.bcCounter||1,customUnites:customUnites.split(",").map(u=>u.trim()).filter(Boolean)});
     onClose();
   };
 
@@ -3745,6 +3758,29 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
                   <input type="file" accept="image/*" onChange={handleLogo} style={{display:"none"}}/>
                 </label>
                 <div style={{fontSize:10,color:"#9ca3af",marginTop:5,textAlign:"center"}}>PNG · JPG · max 300KB · يظهر في الفاتورة</div>
+              </div>
+            </div>
+          </div>
+
+          {/* الختم */}
+          <div style={{marginBottom:20}}>
+            <div style={{fontSize:11,fontWeight:700,color:"#374151",marginBottom:8,textTransform:"uppercase",letterSpacing:.6}}>🔏 Cachet — ختم المؤسسة</div>
+            <div style={{display:"flex",alignItems:"center",gap:12}}>
+              {stamp?(
+                <div style={{position:"relative",flexShrink:0}}>
+                  <img src={stamp} alt="cachet" style={{width:72,height:72,borderRadius:12,objectFit:"contain",border:"1.5px solid #e5e7eb",background:"#f9fafb",padding:4}}/>
+                  <button onClick={()=>setStamp("")}
+                    style={{position:"absolute",top:-6,right:-6,width:20,height:20,borderRadius:"50%",background:"#ef4444",border:"none",color:"#fff",fontSize:12,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>×</button>
+                </div>
+              ):(
+                <div style={{width:72,height:72,borderRadius:12,border:"2px dashed #e5e7eb",display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,background:"#f9fafb",flexShrink:0}}>🔏</div>
+              )}
+              <div style={{flex:1}}>
+                <label style={{display:"block",padding:"10px 14px",background:"#f0fdf4",border:"1.5px solid #bbf7d0",borderRadius:10,fontSize:13,fontWeight:600,color:"#15803d",cursor:"pointer",textAlign:"center"}}>
+                  {stamp?"تغيير الختم":"رفع الختم"}
+                  <input type="file" accept="image/*" onChange={handleStamp} style={{display:"none"}}/>
+                </label>
+                <div style={{fontSize:10,color:"#9ca3af",marginTop:5,textAlign:"center"}}>PNG شفاف مفضّل · max 300KB · يُضاف تلقائياً عند الطباعة</div>
               </div>
             </div>
           </div>
