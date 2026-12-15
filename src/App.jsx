@@ -2123,6 +2123,7 @@ ${avoir.motif?`<div class="motif"><strong>Motif :</strong> ${avoir.motif}</div>`
 <div class="sign-section">
   <div class="sign-box">
     <div class="sign-label">Émetteur — Signature & Cachet</div>
+    ${bs?.stamp?`<img src="${bs.stamp}" style="max-height:80px;max-width:100%;object-fit:contain;display:block;margin:6px auto 0" alt="cachet"/>`:""}
     <div class="sign-line"></div>
   </div>
   <div class="sign-box">
@@ -2628,6 +2629,7 @@ ${invoice.notes?`<div style="margin-bottom:14px;padding:10px 14px;background:#f8
 <div class="sign-section">
   <div class="sign-box">
     <div class="sign-label">Expéditeur — Signature & Cachet</div>
+    ${bs?.stamp?`<img src="${bs.stamp}" style="max-height:80px;max-width:100%;object-fit:contain;display:block;margin:6px auto 0" alt="cachet"/>`:""}
     <div class="sign-line"></div>
   </div>
   <div class="sign-box">
@@ -2754,6 +2756,7 @@ ${invoice.notes?`<div style="margin-bottom:14px;padding:10px 14px;background:#f8
   <div class="sign-box">
     <div class="sign-label">Vendeur — Signature & Cachet</div>
     <div style="font-size:11px;color:#94a3b8;margin-top:4px">Bon pour accord</div>
+    ${bs?.stamp?`<img src="${bs.stamp}" style="max-height:80px;max-width:100%;object-fit:contain;display:block;margin:6px auto 0" alt="cachet"/>`:""}
     <div class="sign-line"></div>
   </div>
 </div>
@@ -2819,6 +2822,7 @@ ${invoice.notes?`<div style="margin-bottom:14px;padding:10px 14px;background:#f8
   ${invTimbreEnabled?`<div class="trow"><span>Timbre</span><span>+${timbreAmt.toFixed(2).replace(".",",")+" DA".replace(" DA","")} DA</span></div>`:""}
   <div class="tmain"><span>Total</span><span>${totalFinal.toLocaleString("fr-DZ",{minimumFractionDigits:totalFinal%1===0?0:2,maximumFractionDigits:2})} DA</span></div>
 </div>
+${bs?.stamp?`<div style="text-align:center;margin-bottom:10px"><img src="${bs.stamp}" style="max-height:80px;max-width:60%;object-fit:contain" alt="cachet"/></div>`:""}
 <div class="footer">Merci pour votre confiance 🙏<br><span style="font-size:10px">Non fiscal · ${invoice.id}</span></div>
 </body></html>`;
     const blob=new Blob([html],{type:"text/html"});
@@ -4229,7 +4233,7 @@ function ReferralPanel({user,lang,onClose}){
 /* ═══════════════════════════════════════════════
    FOURNISSEURS TAB
 ═══════════════════════════════════════════════ */
-function FournisseursTab({fournisseurs,txs,products,lang,onSave,onDelete,onAddTx,onUpdateStock,onPayDette,onAddVersement,onCreateProduct,onUpdateAchat}){
+function FournisseursTab({bizSettings,fournisseurs,txs,products,lang,onSave,onDelete,onAddTx,onUpdateStock,onPayDette,onAddVersement,onCreateProduct,onUpdateAchat}){
   const t=T[lang];
   const [selected,setSelected]=useState(null);
   const [showForm,setShowForm]=useState(false);
@@ -4253,7 +4257,7 @@ function FournisseursTab({fournisseurs,txs,products,lang,onSave,onDelete,onAddTx
   if(selected){
     const f=enriched.find(x=>x.id===selected.id)||selected;
     return <FournisseurDetail
-      fournisseur={f} txs={f.fTxs||[]} products={products} lang={lang}
+      bizSettings={bizSettings} fournisseur={f} txs={f.fTxs||[]} products={products} lang={lang}
       onBack={()=>setSelected(null)}
       onEdit={()=>{setEditing(f);setShowForm(true);setSelected(null);}}
       onDelete={()=>{onDelete(f.id);setSelected(null);}}
@@ -4373,7 +4377,7 @@ function FournisseurModal({existing,onSave,onClose,lang}){
   );
 }
 
-function FournisseurDetail({fournisseur,txs,products,lang,onBack,onEdit,onDelete,onAddAchat,onUpdateStock,onPayDette,onAddVersement,onCreateProduct,onUpdateAchat}){
+function FournisseurDetail({bizSettings,fournisseur,txs,products,lang,onBack,onEdit,onDelete,onAddAchat,onUpdateStock,onPayDette,onAddVersement,onCreateProduct,onUpdateAchat}){
   const [showAchat,setShowAchat]=useState(false);
   const [confirmDel,setConfirmDel]=useState(false);
   const [achatPaid,setAchatPaid]=useState(true);
@@ -4819,6 +4823,7 @@ function FournisseurDetail({fournisseur,txs,products,lang,onBack,onEdit,onDelete
   <div class="sign-box">
     <div class="sign-label">Réceptionnaire</div>
     <div style="font-size:11px;color:#94a3b8">Signature & Cachet</div>
+    ${bizSettings?.stamp?`<img src="${bizSettings.stamp}" style="max-height:80px;max-width:100%;object-fit:contain;display:block;margin:6px auto 0" alt="cachet"/>`:""}
     <div class="sign-line"></div>
   </div>
   <div class="sign-box">
@@ -6090,7 +6095,7 @@ export default function App(){
 
         {/* ── FOURNISSEURS ── */}
         {tab==="fournisseurs"&&(
-          <FournisseursTab
+          <FournisseursTab bizSettings={bizSettings}
             fournisseurs={fournisseurs}
             txs={txs}
             products={products}
@@ -6330,21 +6335,4 @@ export default function App(){
             </div>
           </div>
         </div>
-      )}
-
-      <style>{`
-        @keyframes up{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
-        @keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-        *{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
-        input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
-        body{margin:0;background:#f1f5f9}
-        @media(max-width:768px){
-          [style*="width:220px"]{display:none!important}
-          [style*="marginLeft:220"],[style*="margin-left:220"]{margin-left:0!important;margin-right:0!important}
-          .mobile-bar{display:flex!important;left:0!important}
-          [style*="padding:28px 32px"]{padding:16px!important;padding-bottom:100px!important}
-        }
-      `}</style>
-    </div>
-  );
-}
+      
