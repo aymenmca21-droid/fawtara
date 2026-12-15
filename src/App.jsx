@@ -2270,7 +2270,6 @@ ${autoPrint?`<script>window.onload=function(){window.print();}<\/script>`:""}
     <div class="company-name">${invoice.companyName||"Fawtara"}</div>
     <div class="company-info">
       ${bs.activite?`<span>${bs.activite}</span>`:""}
-      ${bs.adresse?`<span>${bs.adresse}</span>`:""}
     </div>
   </div>
   <div class="inv-block">
@@ -2359,14 +2358,6 @@ ${!isProforma&&paidTxs.length>0?`
 
 ${bs.stamp?`<div style="display:flex;justify-content:flex-end;margin:18px 8px 4px"><div style="text-align:center"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#555;margin-bottom:4px">Cachet & Signature</div><img src="${bs.stamp}" style="max-height:110px;max-width:200px;object-fit:contain" alt="cachet"/></div></div>`:""}
 
-<div class="footer">
-  <div class="footer-legal">
-    ${[bs.nif?`NIF: ${bs.nif}`:"",bs.nis?`NIS: ${bs.nis}`:"",bs.rc?`RC: ${bs.rc}`:"",bs.article?`Art: ${bs.article}`:"",bs.nin?`NIN: ${bs.nin}`:"",bs.bp?`BP: ${bs.bp}`:"",bs.rib?`RIB: ${bs.rib}`:"",bs.rip?`RIP: ${bs.rip}`:""].filter(Boolean).join("  ·  ")}
-    ${bs.adresse?`<br>${bs.adresse}`:""}
-  </div>
-
-</div>
-
 </div></body></html>`;
   };
 
@@ -2447,9 +2438,6 @@ ${autoPrint?`<script>window.onload=function(){window.print();}<\/script>`:""}
   <div>
     ${bs.logo?`<img src="${bs.logo}" style="height:48px;max-width:120px;object-fit:contain;display:block;margin-bottom:6px" alt="logo"/>`:""}
     <div class="tb-co">${invoice.companyName||"Fawtara"}</div>
-    <div class="tb-info">
-      ${[bs.nif?`NIF: ${bs.nif}`:"",bs.nis?`NIS: ${bs.nis}`:"",bs.rc?`RC: ${bs.rc}`:"",bs.nin?`NIN: ${bs.nin}`:"",bs.activite?bs.activite:"",bs.adresse?bs.adresse:""].filter(Boolean).join("  ·  ")}
-    </div>
   </div>
   <div style="text-align:right">
     <div class="tb-title">${isProforma?"PROFORMA":"FACTURE"}</div>
@@ -2522,10 +2510,6 @@ ${invoice.notes?`<div style="margin-bottom:14px;padding:10px 14px;background:#f8
   </div>
 </div>
 
-<div class="footer">
-  ${[bs.nif?`NIF: ${bs.nif}`:"",bs.nis?`NIS: ${bs.nis}`:"",bs.rc?`RC: ${bs.rc}`:"",bs.nin?`NIN: ${bs.nin}`:"",bs.bp?`BP: ${bs.bp}`:"",bs.rib?`RIB: ${bs.rib}`:"",bs.rip?`RIP: ${bs.rip}`:""].filter(Boolean).join("  ·  ")}
-  ${bs.adresse?`<br>${bs.adresse}`:""}
-</div>
 
 </div></body></html>`;
   };
@@ -6335,4 +6319,21 @@ export default function App(){
             </div>
           </div>
         </div>
-      
+      )}
+
+      <style>{`
+        @keyframes up{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+        @keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+        *{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+        input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+        body{margin:0;background:#f1f5f9}
+        @media(max-width:768px){
+          [style*="width:220px"]{display:none!important}
+          [style*="marginLeft:220"],[style*="margin-left:220"]{margin-left:0!important;margin-right:0!important}
+          .mobile-bar{display:flex!important;left:0!important}
+          [style*="padding:28px 32px"]{padding:16px!important;padding-bottom:100px!important}
+        }
+      `}</style>
+    </div>
+  );
+}
