@@ -2289,6 +2289,7 @@ ${autoPrint?`<script>window.onload=function(){window.print();}<\/script>`:""}
       ${bs.nis?`<span>NIS : ${bs.nis}</span>`:""}
       ${bs.rc?`<span>RC : ${bs.rc}</span>`:""}
       ${bs.article?`<span>Art. : ${bs.article}</span>`:""}
+      ${bs.phone?`<span>Tél : ${bs.phone}</span>`:""}
       ${bs.nin?`<span>NIN : ${bs.nin}</span>`:""}
       ${bs.bp?`<span>BP : ${bs.bp}</span>`:""}
       ${bs.rib?`<span>🏦 RIB : ${bs.rib}</span>`:""}
@@ -2453,6 +2454,7 @@ ${autoPrint?`<script>window.onload=function(){window.print();}<\/script>`:""}
       ${bs.nif?`<span>NIF : ${bs.nif}</span>`:""}
       ${bs.nis?`<span>NIS : ${bs.nis}</span>`:""}
       ${bs.rc?`<span>RC : ${bs.rc}</span>`:""}
+      ${bs.phone?`<span>Tél : ${bs.phone}</span>`:""}
       ${bs.nin?`<span>NIN : ${bs.nin}</span>`:""}
       ${bs.bp?`<span>BP : ${bs.bp}</span>`:""}
       ${bs.rib?`<span>🏦 RIB : ${bs.rib}</span>`:""}
@@ -3628,6 +3630,7 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
   const [activite,setActivite]=useState(settings?.activite||"");
   const [adresse,setAdresse]=useState(settings?.adresse||"");
   const [article,setArticle]=useState(settings?.article||"");
+  const [phoneCo,setPhoneCo]=useState(settings?.phone||"");
   const [nin,setNin]=useState(settings?.nin||"");
   const [bp,setBp]=useState(settings?.bp||"");
   const [rib,setRib]=useState(settings?.rib||"");
@@ -3660,7 +3663,7 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
 
   const save=()=>{
     if(!ok)return;
-    onSave(name.trim(),{logo,stamp,nif:nif.trim(),nis:nis.trim(),rc:rc.trim(),nin:nin.trim(),bp:bp.trim(),activite:activite.trim(),adresse:adresse.trim(),article:article.trim(),rib:rib.trim(),rip:rip.trim(),invTemplate,tvaEnabled,tvaRate,timbreEnabled,invPrefix:invPrefix.trim()||"FAC",invCounter:settings?.invCounter||1,blCounter:settings?.blCounter||1,bcCounter:settings?.bcCounter||1,customUnites:customUnites.split(",").map(u=>u.trim()).filter(Boolean)});
+    onSave(name.trim(),{logo,stamp,phone:phoneCo.trim(),nif:nif.trim(),nis:nis.trim(),rc:rc.trim(),nin:nin.trim(),bp:bp.trim(),activite:activite.trim(),adresse:adresse.trim(),article:article.trim(),rib:rib.trim(),rip:rip.trim(),invTemplate,tvaEnabled,tvaRate,timbreEnabled,invPrefix:invPrefix.trim()||"FAC",invCounter:settings?.invCounter||1,blCounter:settings?.blCounter||1,bcCounter:settings?.bcCounter||1,customUnites:customUnites.split(",").map(u=>u.trim()).filter(Boolean)});
     onClose();
   };
 
@@ -3821,6 +3824,12 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
                 style={S.inp()}/>
             </div>
 
+            {/* Téléphone */}
+            <div style={{marginBottom:10}}>
+              <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>Tél — رقم الهاتف</div>
+              <input value={phoneCo} onChange={e=>setPhoneCo(e.target.value)} placeholder="Ex: 0555 12 34 56" inputMode="tel"
+                style={{...S.inp({fontFamily:"monospace",fontSize:13,direction:"ltr",unicodeBidi:"bidi-override"})}}/>
+            </div>
             {/* NIN */}
             <div style={{marginBottom:10}}>
               <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>NIN — Numéro d'Identification National</div>
