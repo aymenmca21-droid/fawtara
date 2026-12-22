@@ -1110,12 +1110,12 @@ function CustomerModal({existing,onSave,onClose,lang}){
           <input autoFocus value={name} onChange={e=>setName(e.target.value)} placeholder={t.namePh} style={S.inp({marginBottom:10,fontSize:16,fontWeight:600})}/>
           <input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder={t.phonePh} style={S.inp({marginBottom:10})}/>
           <input value={adresse} onChange={e=>setAdresse(e.target.value)} placeholder="Adresse du client" style={S.inp({marginBottom:10})}/>
-          <input value={nin} onChange={e=>setNin(e.target.value)} placeholder="NIN — Numéro d'Identification National" style={S.inp({marginBottom:8,fontFamily:"monospace",fontSize:13})}/>
-          <input value={bp} onChange={e=>setBp(e.target.value)} placeholder="BP — Boîte Postale (Ex: BP 123)" style={S.inp({marginBottom:8,fontFamily:"monospace",fontSize:13})}/>
+          <input value={nin} onChange={e=>setNin(e.target.value)} placeholder="NIN — Numéro d'Identification National" style={S.inp({marginBottom:8,fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}/>
+          <input value={bp} onChange={e=>setBp(e.target.value)} placeholder="BP — Boîte Postale (Ex: BP 123)" style={S.inp({marginBottom:8,fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}/>
           <input value={rib} onChange={e=>setRib(e.target.value)} placeholder="🏦 RIB — Ex: 002 00030 0000000000 00"
-            style={{...S.inp({marginBottom:8,fontFamily:"monospace",fontSize:13})}}/>
+            style={{...S.inp({marginBottom:8,fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}}/>
           <input value={rip} onChange={e=>setRip(e.target.value)} placeholder="📮 RIP (CCP) — Ex: 007 99999 0012345678 90"
-            style={{...S.inp({marginBottom:16,fontFamily:"monospace",fontSize:13})}}/>
+            style={{...S.inp({marginBottom:16,fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}}/>
 
           {/* Type de client */}
           <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,padding:"10px 14px",background:"#f9fafb",borderRadius:12}}>
@@ -1133,21 +1133,21 @@ function CustomerModal({existing,onSave,onClose,lang}){
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:8}}>
                 <div>
                   <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4}}>NIF</div>
-                  <input value={nif} onChange={e=>setNif(e.target.value)} placeholder="000316..." style={{...S.inp({fontFamily:"monospace",fontSize:13}),width:"100%"}}/>
+                  <input value={nif} onChange={e=>setNif(e.target.value)} placeholder="000316..." style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13}),width:"100%"}}/>
                 </div>
                 <div>
                   <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4}}>NIS</div>
-                  <input value={nis} onChange={e=>setNis(e.target.value)} placeholder="099812..." style={{...S.inp({fontFamily:"monospace",fontSize:13}),width:"100%"}}/>
+                  <input value={nis} onChange={e=>setNis(e.target.value)} placeholder="099812..." style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13}),width:"100%"}}/>
                 </div>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
                 <div>
                   <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4}}>RC — Registre du Commerce</div>
-                  <input value={rc} onChange={e=>setRc(e.target.value)} placeholder="16/00-0012345B19" style={{...S.inp({fontFamily:"monospace",fontSize:13}),width:"100%"}}/>
+                  <input value={rc} onChange={e=>setRc(e.target.value)} placeholder="16/00-0012345B19" style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13}),width:"100%"}}/>
                 </div>
                 <div>
                   <div style={{fontSize:10,fontWeight:700,color:"#2563EB",marginBottom:4}}>📌 Article (N° fiscal)</div>
-                  <input value={article} onChange={e=>setArticle(e.target.value)} placeholder="Ex: 73211000..." style={{...S.inp({fontFamily:"monospace",fontSize:13,borderColor:"#93c5fd"}),width:"100%"}}/>
+                  <input value={article} onChange={e=>setArticle(e.target.value)} placeholder="Ex: 73211000..." style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13,borderColor:"#93c5fd"}),width:"100%"}}/>
                 </div>
               </div>
             </div>
@@ -3783,28 +3783,28 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
             <div style={{marginBottom:10}}>
               <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>NIF — رقم التعريف الجبائي</div>
               <input value={nif} onChange={e=>setNif(e.target.value)} placeholder="000316123456789"
-                style={{...S.inp({fontFamily:"monospace",fontSize:14})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:14})}}/>
             </div>
 
             {/* NIS */}
             <div style={{marginBottom:10}}>
               <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>NIS — رقم التعريف الإحصائي</div>
               <input value={nis} onChange={e=>setNis(e.target.value)} placeholder="099812001234567"
-                style={{...S.inp({fontFamily:"monospace",fontSize:14})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:14})}}/>
             </div>
 
             {/* RC */}
             <div style={{marginBottom:10}}>
               <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>RC — رقم السجل التجاري</div>
               <input value={rc} onChange={e=>setRc(e.target.value)} placeholder="Ex: 16/00-0012345B19"
-                style={{...S.inp({fontFamily:"monospace",fontSize:14})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:14})}}/>
             </div>
 
             {/* Article */}
             <div style={{marginBottom:10}}>
               <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>Article — رقم المادة الجبائية</div>
               <input value={article} onChange={e=>setArticle(e.target.value)} placeholder="Ex: 16123456789"
-                style={{...S.inp({fontFamily:"monospace",fontSize:14})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:14})}}/>
             </div>
 
             {/* Activité */}
@@ -3825,26 +3825,26 @@ function SettingsModal({companyName,settings,onSave,onClose,lang}){
             <div style={{marginBottom:10}}>
               <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>NIN — Numéro d'Identification National</div>
               <input value={nin} onChange={e=>setNin(e.target.value)} placeholder="Ex: 12345678901234"
-                style={{...S.inp({fontFamily:"monospace",fontSize:13})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}}/>
             </div>
             {/* BP */}
             <div style={{marginBottom:10}}>
               <div style={{fontSize:10,fontWeight:700,color:"#6b7280",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>BP — Boîte Postale</div>
               <input value={bp} onChange={e=>setBp(e.target.value)} placeholder="Ex: BP 123, Alger"
-                style={{...S.inp({fontFamily:"monospace",fontSize:13})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}}/>
             </div>
             {/* RIB */}
             <div style={{marginBottom:10,padding:"12px",background:"#eff6ff",borderRadius:10,border:"1px solid #bfdbfe"}}>
               <div style={{fontSize:10,fontWeight:700,color:"#1d4ed8",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>🏦 RIB — Relevé d'Identité Bancaire</div>
               <input value={rib} onChange={e=>setRib(e.target.value)} placeholder="Ex: 002 00030 0000000000 00"
-                style={{...S.inp({fontFamily:"monospace",fontSize:13})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}}/>
               <div style={{fontSize:10,color:"#6b7280",marginTop:3}}>Compte bancaire — Apparaît sur les factures PDF</div>
             </div>
             {/* RIP */}
             <div style={{marginBottom:0,padding:"12px",background:"#f0fdf4",borderRadius:10,border:"1px solid #bbf7d0"}}>
               <div style={{fontSize:10,fontWeight:700,color:"#15803d",marginBottom:4,textTransform:"uppercase",letterSpacing:.6}}>📮 RIP — Relevé d'Identité Postale (CCP)</div>
               <input value={rip} onChange={e=>setRip(e.target.value)} placeholder="Ex: 007 99999 0012345678 90"
-                style={{...S.inp({fontFamily:"monospace",fontSize:13})}}/>
+                style={{...S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}}/>
               <div style={{fontSize:10,color:"#6b7280",marginTop:3}}>Compte CCP / Algérie Poste — Apparaît sur les factures PDF</div>
             </div>
           </div>
@@ -4347,8 +4347,8 @@ function FournisseurModal({existing,onSave,onClose,lang}){
           <input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Téléphone / WhatsApp" style={S.inp({marginBottom:10})}/>
           <input value={adresse} onChange={e=>setAdresse(e.target.value)} placeholder="Adresse" style={S.inp({marginBottom:10})}/>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:16}}>
-            <input value={nif} onChange={e=>setNif(e.target.value)} placeholder="NIF (optionnel)" style={S.inp({fontFamily:"monospace",fontSize:13})}/>
-            <input value={rc} onChange={e=>setRc(e.target.value)} placeholder="RC (optionnel)" style={S.inp({fontFamily:"monospace",fontSize:13})}/>
+            <input value={nif} onChange={e=>setNif(e.target.value)} placeholder="NIF (optionnel)" style={S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}/>
+            <input value={rc} onChange={e=>setRc(e.target.value)} placeholder="RC (optionnel)" style={S.inp({fontFamily:"monospace",direction:"ltr",unicodeBidi:"bidi-override",fontSize:13})}/>
           </div>
         </div>
         <div style={{padding:"12px 20px 24px",borderTop:"1px solid #f3f4f6",display:"grid",gridTemplateColumns:"1fr 2fr",gap:10,flexShrink:0}}>
